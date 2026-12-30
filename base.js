@@ -6,7 +6,7 @@ function download(name,text,type='text/plain;charset=utf-8'){const a=document.cr
 const LEVEL={fact:'עובדה מבוססת',interp:'פרשנות',hyp:'השערה',imag:'דמיון',wrong:'טענה שגויה'};
 const tag=l=>`<span class="tag ${l}">${LEVEL[l]}</span>`;
 const scholar=q=>`<a href="https://scholar.google.com/scholar?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">חיפוש המקור</a>`;
-const rich=s=>esc(s).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const rich=s=>esc(s).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\(([A-Za-z][^()<]*)\)/g,'<span class="nb" dir="ltr">($1)</span>');
 const sent=s=>`<div class="s">${rich(s).split(/(?<=\.)\s+/).map(x=>`<span>${x}</span>`).join('')}</div>`;
 function works(list,cur){const w=list.find(x=>x.id===cur)||list[0];
  return `<div class="row noprint" style="margin-bottom:20px">${list.map(x=>`<a class="btn" href="#/works/${x.id}" ${x===w?'style="background:var(--sel);color:#fff"':''}>${x.type}</a>`).join('')}<button onclick="print()">הדפסה או PDF</button></div>
